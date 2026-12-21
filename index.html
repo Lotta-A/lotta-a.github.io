@@ -1,1 +1,411 @@
-<h1>Hello Hello!</h1>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Asmita Bhattacharjee — Social Media Manager, Creative Strategist, and Visual Designer.">
+  <title>Asmita Bhattacharjee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1d1d1b;
+      --muted: #696963;
+      --paper: #f7f5ef;
+      --card: #fffefa;
+      --line: #dcd8cd;
+      --accent: #d85b39;
+      --sun: #edaa3c;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.55;
+    }
+
+    a { color: inherit; }
+
+    .shell {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    header {
+      min-height: 58vh;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      right: -150px;
+      bottom: -210px;
+      border: 58px solid rgba(216, 91, 57, .09);
+      border-radius: 50%;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 80px 0 64px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    h1 {
+      max-width: 800px;
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(60px, 9vw, 112px);
+      line-height: .88;
+      letter-spacing: -.055em;
+    }
+
+    .hero-role {
+      max-width: 720px;
+      margin: 28px 0 32px;
+      color: var(--muted);
+      font-size: clamp(18px, 2vw, 26px);
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .contact-row a,
+    .contact-row span {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 254, 250, .7);
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .contact-row a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    main { padding: 68px 0 90px; }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 40px;
+      margin-bottom: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .intro p {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1.25;
+      letter-spacing: -.02em;
+    }
+
+    .section-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 40px;
+      margin-bottom: 64px;
+    }
+
+    .sticky-label { padding-top: 8px; }
+
+    .timeline,
+    .cards {
+      display: grid;
+      gap: 14px;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      padding: 24px 26px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+    }
+
+    .item h2,
+    .item h3 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .item h2 span,
+    .item h3 span {
+      display: block;
+      margin-top: 5px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .item p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .meta {
+      min-width: 150px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .skill-card {
+      min-height: 170px;
+      padding: 22px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+
+    .skill-card h3 {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .skill-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .milestones {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 28px;
+    }
+
+    .milestones p {
+      margin: 0;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 32px, 1120px); }
+      header { min-height: 520px; }
+      .hero { padding: 56px 0 48px; }
+      h1 { font-size: clamp(54px, 18vw, 82px); }
+      main { padding-top: 48px; }
+      .intro,
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .intro { margin-bottom: 48px; padding-bottom: 48px; }
+      .layout { margin-bottom: 48px; }
+      .item { grid-template-columns: 1fr; gap: 12px; }
+      .meta { min-width: 0; text-align: left; }
+      .skill-grid,
+      .milestones { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: white; }
+      header { min-height: auto; }
+      .hero { padding: 36px 0; }
+      main { padding: 36px 0; }
+      .item, .skill-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell hero">
+      <div class="eyebrow">Portfolio</div>
+      <h1>Asmita<br>Bhattacharjee</h1>
+      <p class="hero-role">Social Media Manager · Creative Strategist · Visual Designer</p>
+      <div class="contact-row" id="contact">
+        <a href="mailto:asmita1997.ab@gmail.com">asmita1997.ab@gmail.com</a>
+        <a href="tel:+14044083976">404.408.3976</a>
+        <span>Atlanta, GA</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="section-label">About</div>
+      <p>Social strategist and paid media manager with six years of experience across tech, beauty, retail, jewelry, live events, entertainment, healthcare, and wellness.</p>
+    </section>
+
+    <section class="layout">
+      <div class="sticky-label section-label">Experience</div>
+      <div class="timeline">
+        <article class="item">
+          <div>
+            <h2>Creative Strategy Intern <span>Center for Puppetry Arts</span></h2>
+            <p>Developed the brand strategy for the Center’s 50th anniversary and logo rebrand in collaboration with SCAD. Created full brand guidelines, custom iconography, and copy to establish a consistent identity across every touchpoint.</p>
+          </div>
+          <div class="meta">Atlanta, GA<br>Sep–Nov 2026</div>
+        </article>
+
+        <article class="item">
+          <div>
+            <h2>Brand and Visual Strategy Intern <span>Gateway Center Arena</span></h2>
+            <p>Planned and produced real-time social content and copy for Atlanta Dream and College Park Skyhawks game days. Prepared stakeholder messaging and briefs presented to Atlanta Mayor Andre Dickens.</p>
+          </div>
+          <div class="meta">Atlanta, GA<br>Jun–Jul 2026</div>
+        </article>
+
+        <article class="item">
+          <div>
+            <h2>Brand and Media Strategist <span>Kofuku Technologies PVT LTD.</span></h2>
+            <p>Built social and content strategy for “Asked, Anonymously,” growing the series to 2M views. Managed paid and organic copy across major platforms and helped convert over 14,000 new sign-ups.</p>
+          </div>
+          <div class="meta">India<br>Mar 2023–Jun 2025</div>
+        </article>
+
+        <article class="item">
+          <div>
+            <h2>Media and Content Strategist <span>KAOAPH</span></h2>
+            <p>Owned content strategy and brand voice across Instagram, TikTok, Facebook, YouTube, LinkedIn, and Pinterest. Grew the community by 150%, increased impressions by 75%, and managed 22+ creator partnerships.</p>
+          </div>
+          <div class="meta">India<br>Nov 2021–Mar 2023</div>
+        </article>
+
+        <article class="item">
+          <div>
+            <h2>Junior Designer — Digital <span>Vasundhara Creative LLP</span></h2>
+            <p>Grew a minimal jewelry brand to 13,000+ followers through campaign-led storytelling. Managed WordPress updates, digital assets, PR campaigns, and 34+ local partners and influencers.</p>
+          </div>
+          <div class="meta">India<br>Oct 2019–Nov 2021</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="sticky-label section-label">Education</div>
+      <div class="cards">
+        <article class="item">
+          <div>
+            <h3>MA, Advertising <span>Savannah College of Art and Design</span></h3>
+          </div>
+          <div class="meta">Atlanta, GA<br>Jan 2026–Present · 4.0 GPA</div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>B.Des, Lifestyle Design <span>National Institute of Fashion Technology</span></h3>
+          </div>
+          <div class="meta">Kolkata, India<br>Jun 2015–2019</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="sticky-label section-label">Expertise</div>
+      <div class="skill-grid">
+        <article class="skill-card">
+          <h3>Creative</h3>
+          <p>Social media management, creative copywriting, branding, visual design, art direction, corporate communications, video production, illustration, and 3D modeling.</p>
+        </article>
+        <article class="skill-card">
+          <h3>Strategy</h3>
+          <p>360° social strategy, brand strategy, live event content capture, community management, influencer programs, production collaboration, customer insights, and data visualization.</p>
+        </article>
+        <article class="skill-card">
+          <h3>Tools</h3>
+          <p>Adobe Creative Suite, Figma, Canva, CapCut, generative AI tools, Salesforce, Hootsuite, Sprout Social, Sprinklr, Meta Business Suite, Google Analytics 4, Looker Studio, and WordPress.</p>
+        </article>
+        <article class="skill-card">
+          <h3>Languages</h3>
+          <p>English · Hindi · Bengali · Spanish</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="sticky-label section-label">Selected Recognition</div>
+      <div class="milestones">
+        <p>Razorfish Career Studio pitch project winner</p>
+        <p>Honors recognition — Communication Arts Awards</p>
+        <p>Adobe Express Student Campus Ambassador</p>
+        <p>Featured in BoldJourney and CanvasRebel</p>
+        <p>Travel &amp; Leisure and HELLO! Magazine features</p>
+        <p>NIFT award nomination for “Kintsugi”</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>Asmita Bhattacharjee</span>
+      <span>Authorized to work in the U.S. · No sponsorship required</span>
+    </div>
+  </footer>
+</body>
+</html>
