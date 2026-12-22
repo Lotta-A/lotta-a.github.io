@@ -10,13 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #1d1d1b;
-      --muted: #696963;
-      --paper: #f7f5ef;
-      --card: #fffefa;
-      --line: #dcd8cd;
-      --accent: #d85b39;
-      --sun: #edaa3c;
+      --ink: #090d24;
+      --muted: #606579;
+      --paper: #ffffff;
+      --card: #ffffff;
+      --line: #e5e7ef;
+      --accent: #ed3b32;
+      --blue: #3154dd;
+      --night: #03061f;
     }
 
     * { box-sizing: border-box; }
@@ -39,29 +40,30 @@
     }
 
     header {
-      min-height: 58vh;
-      display: flex;
-      align-items: center;
       border-bottom: 1px solid var(--line);
       position: relative;
       overflow: hidden;
     }
 
-    header::after {
-      content: "";
-      position: absolute;
-      width: 380px;
-      height: 380px;
-      right: -150px;
-      bottom: -210px;
-      border: 58px solid rgba(216, 91, 57, .09);
-      border-radius: 50%;
+    .visual-banner {
+      width: 100%;
+      height: clamp(220px, 30vw, 360px);
+      overflow: hidden;
+      background: var(--night);
+    }
+
+    .visual-banner img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: 50% 58%;
     }
 
     .hero {
       position: relative;
       z-index: 1;
-      padding: 80px 0 64px;
+      padding: 64px 0 72px;
     }
 
     .eyebrow {
@@ -110,7 +112,7 @@
       border: 1px solid var(--line);
       border-radius: 999px;
       padding: 9px 14px;
-      background: rgba(255, 254, 250, .7);
+      background: #ffffff;
       font-size: 14px;
       text-decoration: none;
     }
@@ -257,8 +259,13 @@
 
     @media (max-width: 760px) {
       .shell { width: min(100% - 32px, 1120px); }
-      header { min-height: 520px; }
-      .hero { padding: 56px 0 48px; }
+      .visual-banner {
+        height: 210px;
+      }
+      .visual-banner img {
+        object-position: 50% 55%;
+      }
+      .hero { padding: 48px 0 52px; }
       h1 { font-size: clamp(54px, 18vw, 82px); }
       main { padding-top: 48px; }
       .intro,
@@ -285,6 +292,9 @@
 </head>
 <body>
   <header>
+    <div class="visual-banner">
+      <img src="assets/images/garden.png" alt="Red roses with blue foliage on a dark navy background">
+    </div>
     <div class="shell hero">
       <div class="eyebrow">Portfolio</div>
       <h1>Asmita<br>Bhattacharjee</h1>
