@@ -1,0 +1,14 @@
+# macOS / OS metadata
+.DS_Store
+._*
+Thumbs.db
+
+# Obsidian local workspace state (never publish)
+doc/.obsidian/
+
+# Keep working vault drafts off the public GitHub Pages site
+# (Remove the line below if you want markdown notes in doc/ committed publicly)
+doc/
+
+# Unreferenced raw / print-resolution project files (kept locally, not pushed)
+raw-assets/
